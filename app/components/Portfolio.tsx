@@ -1,10 +1,16 @@
 "use client";
 import { useMotionPreference } from "./useMotionPreference";
-import { motion, MotionConfig, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  type MotionValue,
+  MotionConfig,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { platformFor, workUrl } from "../data/projectNotes";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Project } from "../../lib/data";
 import Career from "./Career";
 import { Profile } from "./Profile";
@@ -19,55 +25,62 @@ const reveal = {
   viewport: { once: true },
   transition: { duration: 0.7 },
 };
+const papers = [
+  "#e1dcff",
+  "#ffe1bc",
+  "#cdebdc",
+  "#ffdbd6",
+  "#cfe5ff",
+  "#ffe69f",
+];
+
 function Work({
   project: p,
   index,
-  last,
+  count,
+  progress,
+  stacked,
 }: {
   project: Project;
   index: number;
-  last: boolean;
+  count: number;
+  progress: MotionValue<number>;
+  stacked: boolean;
 }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "start 8%", "start -75%"],
-  });
-  const scale = useTransform(scrollYProgress, [0, 0.45, 1], [1.14, 1, 1]);
-  const turn = index % 2 ? 1 : -1;
-  const rotate = useTransform(
-    scrollYProgress,
-    [0, 0.37, 0.5, 1],
-    [turn * 4, 0, 0, last ? 0 : turn * 2.8],
+  // Equal grid rows make each project one unit of scroll, including the gap.
+  const depth = useTransform(progress, (v) =>
+    Math.min(count - 1 - index, v * count - index),
   );
-  const size = useTransform(
-    scrollYProgress,
-    [0, 0.4, 0.5, 1],
-    [0.91, 1, 1, last ? 1 : 0.87],
+  const scale = useTransform(depth, [0, 0.95, 1.95], [1, 0.945, 0.89]);
+  const y = useTransform(
+    depth,
+    [0, 0.95, 1.95],
+    ["0svh", "-2.6svh", "-5.2svh"],
   );
-  const shade = useTransform(scrollYProgress, [0.5, 1], [0, last ? 0 : 0.2]);
-  const reduced = useMotionPreference();
+  const opacity = useTransform(depth, [2, 2.9], [1, 0]);
+  const zoom = useTransform(depth, [-1, 0, 1], [1.09, 1, 1]);
+  const shade = useTransform(depth, [0, 1, 2], [0, 0.07, 0.16]);
   return (
-    <>
-      <div ref={ref} id={"work-" + p.id} className="workAnchor" />
+    <div className="workSlot" id={"work-" + p.id}>
       <motion.article
         className="project"
-        style={reduced ? {} : { rotate, scale: size }}
+        style={{
+          backgroundColor: papers[index % papers.length],
+          ...(stacked ? { scale, y, opacity } : {}),
+        }}
       >
-        {!reduced && (
-          <motion.div className="shade" style={{ opacity: shade }} />
-        )}
+        {stacked && <motion.div className="shade" style={{ opacity: shade }} />}
         <Link
           href={workUrl(p)}
           tabIndex={-1}
           className="showcase"
           aria-label={"Explore " + p.title}
         >
-          <motion.div style={reduced ? {} : { scale }}>
+          <motion.div style={stacked ? { scale: zoom } : {}}>
             <Preview project={p} />
           </motion.div>
         </Link>
-        <motion.div {...reveal} className="details">
+        <div className="details">
           <small>
             / {String(index + 1).padStart(2, "0")}　 {platformFor(p)}
           </small>
@@ -85,11 +98,53 @@ function Work({
           >
             Explore project <ArrowUpRight size={18} />
           </Link>
-        </motion.div>
+        </div>
       </motion.article>
-    </>
+    </div>
   );
 }
+function WorkDeck({ projects }: { projects: Project[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useMotionPreference();
+  const [fits, setFits] = useState(false);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 12%", "end 12%"],
+  });
+  useEffect(() => {
+    const deck = ref.current;
+    if (!deck) return;
+    function measure() {
+      if (deck)
+        setFits(
+          deck.offsetHeight / projects.length <= window.innerHeight * 0.95,
+        );
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(deck);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [projects.length]);
+  const stacked = fits && !reduced && projects.length > 1;
+  return (
+    <div className="workDeck" ref={ref} data-stacked={stacked}>
+      {projects.map((project, index) => (
+        <Work
+          key={project.id}
+          project={project}
+          index={index}
+          count={projects.length}
+          progress={scrollYProgress}
+          stacked={stacked}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function Portfolio({
   projects,
   posts,
@@ -137,14 +192,7 @@ export default function Portfolio({
             {visible.length} projects
           </span>
           {!visible.length && <p>No projects in this category yet.</p>}
-          {visible.map((p, i) => (
-            <Work
-              key={p.id}
-              project={p}
-              index={i}
-              last={i === visible.length - 1}
-            />
-          ))}
+          {!!visible.length && <WorkDeck key={filter} projects={visible} />}
         </section>
         <Profile />
         <Career />

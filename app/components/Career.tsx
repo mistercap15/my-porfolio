@@ -1,9 +1,11 @@
 "use client";
+import { Graduation } from "./Graduation";
 import { useScrollSteps } from "./useScrollSteps";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  GraduationCap,
   GitCommitHorizontal,
   GitBranch,
   FileCode2,
@@ -113,7 +115,11 @@ export default function Career() {
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 180, damping: 20 }}
               >
-                <Editor index={index} />
+                {job.branch === "origin/education" ? (
+                  <Graduation />
+                ) : (
+                  <Editor index={index} />
+                )}
               </motion.div>
             </motion.div>
             <div aria-live="polite" className="rolePanel">
@@ -124,7 +130,12 @@ export default function Career() {
                 transition={{ duration: 0.4 }}
               >
                 <small>
-                  <GitCommitHorizontal size={19} /> {job.date}
+                  {job.branch === "origin/education" ? (
+                    <GraduationCap size={19} />
+                  ) : (
+                    <GitCommitHorizontal size={19} />
+                  )}{" "}
+                  {job.date}
                 </small>
                 <h3>{job.company}</h3>
                 <h4>{job.role}</h4>
