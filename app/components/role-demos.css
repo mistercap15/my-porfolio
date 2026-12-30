@@ -1,0 +1,287 @@
+.buildDemo,
+.labDemo {
+  height: 69cqw;
+}
+.buildDemo {
+  position: relative;
+  font:
+    600 3.5cqw/1.5 ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: -0.04em;
+}
+.buildConsole,
+.appDevice {
+  position: absolute;
+  border: 0.55cqw solid #211d2e;
+  border-radius: 4cqw;
+  box-shadow: 1.2cqw 1.4cqw #211d2e;
+}
+.buildConsole {
+  inset: 4cqw 13cqw 5cqw 0;
+  background: #28243b;
+  color: #f7f3ff;
+  padding: 0 5cqw;
+}
+.buildConsole > div:first-child,
+.deviceBar,
+.taskRow,
+.labList div,
+.labButton {
+  display: flex;
+  gap: 1.8cqw;
+  align-items: center;
+}
+.buildConsole > div:first-child {
+  margin: 0 -5cqw 4cqw;
+  padding: 2cqw 4cqw;
+  background: #dcd4ff;
+  color: #28243b;
+  border-radius: 3.3cqw 3.3cqw 0 0;
+}
+.buildConsole svg {
+  width: 5cqw;
+  height: 5cqw;
+}
+.shellLine {
+  margin: 2cqw 0;
+  width: max-content;
+}
+.shellLine:nth-child(4),
+.shellLine:last-child {
+  color: #98edb5;
+}
+.shellLine i {
+  display: inline-block;
+  width: 2cqw;
+  height: 3.4cqw;
+  background: currentColor;
+  vertical-align: middle;
+}
+.buildMeter {
+  background: #554f70;
+  height: 2.2cqw;
+  border-radius: 2cqw;
+  width: 45cqw;
+  margin: 3.6cqw 0;
+  overflow: hidden;
+}
+.buildMeter:after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #bdabff;
+  transform-origin: left;
+}
+.appDevice {
+  right: 2cqw;
+  top: 1cqw;
+  width: 34cqw;
+  height: 65cqw;
+  transform: rotate(7deg);
+  border: 1.3cqw solid #211d2e;
+  border-radius: 6cqw;
+  background: #eee9ff;
+  padding: 2.5cqw;
+  box-shadow: 0.7cqw 0.8cqw #211d2e;
+  font:
+    600 3.3cqw/1.3 "Inter Variable",
+    sans-serif;
+}
+.deviceBar {
+  justify-content: space-between;
+  font-size: 2.4cqw;
+}
+.deviceBar svg,
+.taskRow svg {
+  width: 3cqw;
+  height: 3cqw;
+}
+.deviceBar:after {
+  content: "";
+  position: absolute;
+  left: 35%;
+  width: 30%;
+  height: 2.8cqw;
+  background: #211d2e;
+  border-radius: 10cqw;
+}
+.deviceTitle {
+  font-size: 5cqw;
+  letter-spacing: -0.06em;
+  margin: 4cqw 0 2cqw;
+}
+.taskRow {
+  padding: 2.4cqw 1.6cqw;
+  border-radius: 2cqw;
+  background: white;
+  margin: 2cqw 0;
+}
+.taskRow span {
+  display: grid;
+  place-items: center;
+  width: 4.5cqw;
+  height: 4.5cqw;
+  border-radius: 50%;
+  background: #b9a4ff;
+}
+.taskRow:last-child span {
+  background: #e7e4ef;
+}
+.appDevice:after {
+  content: "";
+  position: absolute;
+  bottom: 1.6cqw;
+  left: 32%;
+  width: 36%;
+  height: 0.8cqw;
+  border-radius: 2cqw;
+  background: #211d2e;
+}
+.labDemo {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.labGrid {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+}
+.labList {
+  padding: 5cqw 2cqw;
+  border-right: 0.4cqw solid;
+}
+.labList div {
+  padding: 1.6cqw 2cqw;
+  font-size: 3cqw;
+  margin-bottom: 1.8cqw;
+}
+.labList div:nth-child(2) {
+  background: #cce9d6;
+  border-radius: 1.5cqw;
+}
+.labCanvas {
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: radial-gradient(#758578 0.24cqw, transparent 0.28cqw) 0 0/3cqw
+    3cqw;
+}
+.labButton {
+  background: #157356;
+  color: white;
+  border-radius: 2cqw;
+  padding: 2.4cqw 4cqw;
+  font:
+    600 3.9cqw/1.4 "Inter Variable",
+    sans-serif;
+  box-shadow: 0 1cqw #183a30;
+}
+.labButton:after {
+  content: "";
+  position: absolute;
+  inset: -2cqw;
+  border: 0.35cqw dashed #157356;
+}
+.labButton {
+  position: relative;
+}
+.labCanvas .labCursor {
+  position: absolute;
+  width: 8cqw;
+  height: 8cqw;
+  top: 55%;
+  left: 66%;
+}
+.labCode {
+  background: #ecf5eb;
+  border-top: 0.4cqw solid;
+  padding: 3cqw 4cqw;
+}
+.labCode b {
+  color: #5a4099;
+}
+.labCode em {
+  color: #157356;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .typing .shellLine {
+    animation: writeLine 0.38s steps(16) both;
+  }
+  .typing .buildMeter:after {
+    animation: bundleLoad 0.7s 0.35s both;
+  }
+  .typing .shellLine:nth-child(4) {
+    animation-delay: 1s;
+  }
+  .typing .shellLine:nth-child(5) {
+    animation-delay: 1.3s;
+  }
+  .typing .shellLine:last-child {
+    animation-delay: 1.6s;
+  }
+  .typing .shellLine i {
+    animation: caretBlink 0.7s infinite;
+  }
+  .typing .appDevice {
+    animation: phoneEnter 0.65s 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  }
+  .typing .taskRow {
+    animation: taskEnter 0.45s 1.99s both;
+  }
+  .typing .taskRow:nth-child(4) {
+    animation-delay: 2.10s;
+  }
+  .typing .taskRow:nth-child(5) {
+    animation-delay: 2.21s;
+  }
+  .typing .labCode {
+    animation: writeLine 0.85s steps(28) both;
+  }
+  .typing .labCursor {
+    animation: pointButton 3.5s ease-in-out infinite;
+  }
+  .typing .labButton {
+    animation: pressPreview 3.5s ease-in-out infinite;
+  }
+  @keyframes bundleLoad {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes phoneEnter {
+    from {
+      opacity: 0;
+      transform: translate(-12cqw, 5cqw) rotate(-6deg);
+    }
+  }
+  @keyframes taskEnter {
+    from {
+      opacity: 0;
+      transform: translateY(3cqw);
+    }
+  }
+  @keyframes pointButton {
+    0%,
+    100% {
+      transform: translate(10cqw, 6cqw);
+    }
+    40%,
+    65% {
+      transform: none;
+    }
+  }
+  @keyframes pressPreview {
+    0%,
+    40%,
+    62%,
+    100% {
+      transform: none;
+    }
+    48%,
+    54% {
+      transform: translateY(1cqw) scale(0.94);
+      box-shadow: none;
+      background: #234336;
+    }
+  }
+}

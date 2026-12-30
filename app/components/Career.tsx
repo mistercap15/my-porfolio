@@ -1,4 +1,5 @@
 "use client";
+import { ReactEditor, MobileBuild, ComponentLab } from "./RoleDemos";
 import { Graduation } from "./Graduation";
 import { useScrollSteps } from "./useScrollSteps";
 import { motion } from "framer-motion";
@@ -7,65 +8,22 @@ import {
   ArrowRight,
   GraduationCap,
   GitCommitHorizontal,
-  GitBranch,
-  FileCode2,
 } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 import { commits } from "../data/history";
 
 const themes = [
-  { paper: "#ffd9b6", ink: "#fe531b" },
-  { paper: "#dcd4ff", ink: "#593da5" },
-  { paper: "#cce9d6", ink: "#157356" },
-  { paper: "#ffe196", ink: "#bd3e1b" },
+  { Demo: ReactEditor, paper: "#ffd9b6", ink: "#fe531b" },
+  { Demo: MobileBuild, paper: "#dcd4ff", ink: "#593da5" },
+  { Demo: ComponentLab, paper: "#cce9d6", ink: "#157356" },
+  { Demo: Graduation, paper: "#ffe196", ink: "#bd3e1b" },
 ];
 
-function Editor({ index }: { index: number }) {
-  const job = commits[index];
-  const lines = [
-    ["company", job.company],
-    ["role", job.role],
-    ["stack", job.tech[0]],
-    ["since", job.date.match(/\d{4}/)?.[0]],
-  ];
-  return (
-    <div className="editor">
-      <header>
-        <i />
-        <i />
-        <i />
-        <span>
-          <FileCode2 /> career.ts
-        </span>
-      </header>
-      <div className="sourceLines">
-        <div>
-          <b>const</b> <em>experience</em> = {"{"}
-        </div>
-        {lines.map(([name, value]) => (
-          <div key={name}>
-            {" "}
-            {name}: <strong>&quot;{value}&quot;</strong>,
-          </div>
-        ))}
-        <div>{"};"}</div>
-        <div>
-          <em>portfolio</em>.<b>push</b>(experience)
-          <i />
-        </div>
-      </div>
-      <div className="editorStatus">
-        <GitBranch />
-        {job.branch}
-        <span>{job.hash}</span>
-      </div>
-    </div>
-  );
-}
 export default function Career() {
   const [visible, setVisible] = useState(false);
   const { index, ref, choose, step, reduced } = useScrollSteps(commits.length);
   const job = commits[index];
+  const { Demo } = themes[index];
   return (
     <section
       id="experience"
@@ -115,11 +73,7 @@ export default function Career() {
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 180, damping: 20 }}
               >
-                {job.branch === "origin/education" ? (
-                  <Graduation />
-                ) : (
-                  <Editor index={index} />
-                )}
+                <Demo />
               </motion.div>
             </motion.div>
             <div aria-live="polite" className="rolePanel">
