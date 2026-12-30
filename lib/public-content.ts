@@ -1,11 +1,15 @@
+import architecture from "../data/bull-desk.json";
 import posts from "../data/blogs.json";
 import projects from "../data/projects.json";
 
 // Keep public pages readable during an outage. Never use snapshots for admin writes.
 export async function publicPosts() {
-  if (!process.env.MONGODB_URI) return posts;
-  const { readBlogs } = await import("./data");
-  return readBlogs().catch(() => posts);
+  const records = process.env.MONGODB_URI
+    ? await (await import("./data")).readBlogs().catch(() => posts)
+    : posts;
+  return records.some((post) => post.slug === architecture.slug)
+    ? records
+    : [architecture, ...records];
 }
 export async function publicProjects() {
   if (!process.env.MONGODB_URI) return projects;

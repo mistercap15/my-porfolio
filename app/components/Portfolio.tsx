@@ -5,6 +5,7 @@ import {
   type MotionValue,
   MotionConfig,
   useScroll,
+  useMotionValueEvent,
   useTransform,
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -82,7 +83,8 @@ function Work({
         </Link>
         <div className="details">
           <small>
-            / {String(index + 1).padStart(2, "0")}　 {platformFor(p)}
+            {String(index + 1).padStart(2, "0")} /{" "}
+            {String(count).padStart(2, "0")}　 {platformFor(p)}
           </small>
           <h3>{p.title}</h3>
           <p>{p.description}</p>
@@ -100,6 +102,52 @@ function Work({
           </Link>
         </div>
       </motion.article>
+    </div>
+  );
+}
+function WorkDots({
+  projects,
+  progress,
+}: {
+  projects: Project[];
+  progress: MotionValue<number>;
+}) {
+  const [active, setActive] = useState(0);
+  const reduced = useMotionPreference();
+  useMotionValueEvent(progress, "change", (v) =>
+    setActive(
+      Math.min(
+        projects.length - 1,
+        Math.max(0, Math.round(v * projects.length)),
+      ),
+    ),
+  );
+  return (
+    <div className="workRail">
+      <nav aria-label="Selected project navigation">
+        {projects.map((project, i) => (
+          <button
+            key={project.id}
+            aria-current={active === i ? "step" : undefined}
+            aria-label={`Project ${i + 1} of ${projects.length}, ${project.title}`}
+            onClick={(e) => {
+              const deck = e.currentTarget.closest(".workDeck");
+              if (!deck) return;
+              const rect = deck.getBoundingClientRect();
+              window.scrollTo({
+                top:
+                  window.scrollY +
+                  rect.top +
+                  (rect.height * i) / projects.length -
+                  window.innerHeight * 0.12,
+                behavior: reduced ? "instant" : "smooth",
+              });
+            }}
+          >
+            <span>{project.title}</span>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }
@@ -131,6 +179,9 @@ function WorkDeck({ projects }: { projects: Project[] }) {
   const stacked = fits && !reduced && projects.length > 1;
   return (
     <div className="workDeck" ref={ref} data-stacked={stacked}>
+      {projects.length > 1 && (
+        <WorkDots projects={projects} progress={scrollYProgress} />
+      )}
       {projects.map((project, index) => (
         <Work
           key={project.id}

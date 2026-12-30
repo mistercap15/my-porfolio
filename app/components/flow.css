@@ -1,0 +1,190 @@
+.bullFlow {
+  container-type: inline-size;
+  background: #222321;
+  color: #fffcf4;
+  border-radius: 28px;
+  padding: clamp(16px, 3.2vw, 48px);
+  margin: 0 auto 6vw;
+  font:
+    500 16px/1.5 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.flowHead,
+.flowChoices,
+.flowExplain,
+.flowExplain button,
+.bullFlow a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.flowHead,
+.flowExplain {
+  justify-content: space-between;
+}
+.flowHead strong {
+  font-size: clamp(25px, 3vw, 44px);
+  letter-spacing: -0.06em;
+}
+.flowHead span,
+.flowExplain b {
+  font: 500 12px/1.4 monospace;
+  text-transform: uppercase;
+  color: #ffbd90;
+}
+.flowChoices {
+  margin: 22px 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bullFlow button {
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.flowChoices button,
+.flowExplain button {
+  padding: 9px 15px;
+  font-size: 14px;
+  border: 1px solid #ffffff40;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+.flowChoices button[aria-pressed="true"],
+.flowExplain button {
+  background: #ffdbbc;
+  color: #222;
+}
+.flowPath {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3cqw;
+}
+.bullFlow .flowPath button {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 16px;
+  background: #383937;
+  font-size: clamp(12px, 1.65cqw, 18px);
+  min-height: 120px;
+  padding: 6px;
+}
+.flowPath button + button:before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  width: 3cqw;
+  height: 2px;
+  background: #ffffff50;
+}
+.flowPath button[data-past="true"] {
+  background: #bbebc9;
+  color: #202421;
+}
+.flowPath button[aria-pressed="true"] {
+  background: #d7cbff;
+  color: #231c36;
+}
+.flowPath button[data-past="true"]:before,
+.flowPath button[aria-pressed="true"]:before {
+  background: #bbebc9;
+}
+.flowPath button:hover,
+.flowChoices button:hover {
+  outline: 1px solid #fff;
+}
+.flowExplain {
+  margin-top: 22px;
+  border-top: 1px solid #ffffff35;
+  padding-top: 20px;
+  gap: 20px;
+  min-height: 145px;
+}
+.flowExplain p {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  color: #efeee8;
+  font-size: clamp(15px, 1.8cqw, 19px);
+}
+.bullFlow a {
+  margin-top: 20px;
+  color: #ffdbbc;
+  width: fit-content;
+}
+@container (max-width:540px) {
+  .flowHead span {
+    display: none;
+  }
+  .flowPath {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .bullFlow .flowPath button {
+    flex-direction: row;
+    min-height: 40px;
+    justify-content: start;
+    padding-left: 16px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+  .flowPath button + button:before {
+    top: -10px;
+    left: 27px;
+    width: 2px;
+    height: 10px;
+  }
+  .flowChoices button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .flowExplain {
+    flex-direction: column;
+    align-items: start;
+    min-height: 212px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flowPath button + button[aria-pressed="true"]::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    position: absolute;
+    left: -4px;
+    top: calc(50% - 4px);
+    background: #ffaf79;
+    animation: flowPacket 0.5s ease-out forwards;
+  }
+  @keyframes flowPacket {
+    from {
+      transform: translateX(-3cqw);
+    }
+    to {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  @container (max-width:540px) {
+    .flowPath button + button[aria-pressed="true"]::after {
+      left: 24px;
+      top: -4px;
+      animation-name: flowDrop;
+    }
+  }
+  @keyframes flowDrop {
+    from {
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 0;
+      transform: none;
+    }
+  }
+}

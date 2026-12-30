@@ -1,0 +1,329 @@
+.articlePage {
+  background: #f7f6f2;
+  color: #1c1c19;
+  font:
+    500 16px/1.5 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.03em;
+  min-height: 100vh;
+  overflow: clip;
+  padding-bottom: 6vw;
+}
+.articlePage > nav,
+.articlePage > article,
+.readerNext {
+  width: min(89%, 1450px);
+  margin: auto;
+}
+.articleNav,
+.articleNav a,
+.readerActions,
+.readerActions > * {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.articleNav {
+  justify-content: space-between;
+  height: 86px;
+}
+.articleNav a:first-child {
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  font-size: 35px;
+  gap: 0;
+}
+.articleNav span,
+.articleNav a:hover {
+  color: #f44e15;
+}
+.articlePage article > header {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  align-items: center;
+  gap: 6vw;
+  padding: 6vw 0;
+  border-bottom: 1px solid #17171538;
+}
+.articlePage small {
+  font: 500 13px/1.5 monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #97350f;
+}
+.articlePage h1 {
+  font-size: clamp(42px, 5.25vw, 94px);
+  line-height: 1.03;
+  font-weight: 600;
+  letter-spacing: -0.073em;
+  margin: 22px 0 30px;
+  text-wrap: balance;
+}
+.articlePage header p {
+  color: #595953;
+}
+.articlePage .printCover {
+  overflow: hidden;
+  border-radius: 1.5vw;
+  box-shadow: 0 14px 24px #2119070d;
+}
+.printCover svg {
+  width: 100%;
+  display: block;
+}
+.readerArt {
+  padding: 3%;
+  position: relative;
+}
+.readerArt:before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  background: #222321;
+  transform: rotate(-6deg);
+  border-radius: 1.5vw;
+}
+.readerArt > div {
+  position: relative;
+}
+.readerGrid {
+  display: grid;
+  grid-template-columns: minmax(180px, 24%) minmax(0, 800px);
+  gap: 7vw;
+  align-items: start;
+  margin: 5vw auto;
+  max-width: 1220px;
+}
+.readProgress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 4px;
+  background: #ff541a;
+  transform-origin: left;
+  z-index: 20;
+}
+.readerGrid aside {
+  position: sticky;
+  top: 9vh;
+}
+.readerGrid aside nav {
+  display: grid;
+  gap: 14px;
+}
+.readerGrid aside nav a {
+  display: block;
+  border-left: 2px solid #deded8;
+  color: #62625e;
+  padding-left: 14px;
+  transition:
+    padding 0.3s,
+    color 0.3s;
+}
+.readerGrid aside nav a[aria-current],
+.readerGrid aside nav a:hover {
+  color: #b4380c;
+  border-color: #ff5115;
+  padding-left: 21px;
+}
+.readerActions {
+  margin-top: 26px;
+}
+.readerActions > * {
+  border-radius: 50px;
+  border: 1px solid #17171538;
+  font-size: 14px;
+  padding: 0 15px;
+  height: 40px;
+  cursor: pointer;
+}
+.readerActions a {
+  width: 40px;
+  justify-content: center;
+  padding: 0;
+}
+.readerActions > *:hover {
+  background: #222321;
+  color: white;
+}
+.readerBody {
+  font-size: clamp(18px, 1.45vw, 22px);
+  line-height: 1.72;
+  letter-spacing: -0.018em;
+  font-weight: 430;
+  color: #41413d;
+  overflow-wrap: anywhere;
+}
+.readerBody > p,
+.readerBody > ul,
+.readerBody > ol {
+  margin-bottom: 1.25em;
+}
+.readerBody > h2,
+.readerNext h2 {
+  font-size: clamp(31px, 3vw, 54px);
+  line-height: 1.08;
+  font-weight: 600;
+  color: #171715;
+  letter-spacing: -0.06em;
+  margin: 1.65em 0 0.55em;
+  scroll-margin-top: 12vh;
+}
+.readerBody h3 {
+  font-weight: 600;
+  font-size: 1.22em;
+  margin: 1em 0 0.4em;
+}
+.readerBody ul,
+.readerBody ol {
+  list-style: disc;
+  padding-left: 1.2em;
+}
+.readerBody ol {
+  list-style: decimal;
+}
+.readerBody li {
+  margin-block: 0.4em;
+}
+.readerBody li::marker {
+  color: #d6400d;
+}
+.readerBody a {
+  color: #a53711;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.readerBody pre,
+.readerBody blockquote {
+  border-radius: 18px;
+  background: #222321;
+  color: #f8f6ed;
+  overflow: auto;
+  padding: 1.4em;
+  margin: 1.6em 0;
+  line-height: 1.55;
+  font-size: 0.86em;
+}
+.readerBody blockquote {
+  background: #ffdeba;
+  color: #191917;
+  font-size: 1.12em;
+}
+.readerBody code {
+  letter-spacing: 0;
+}
+.readerBody :not(pre) > code {
+  font-size: 0.88em;
+  background: #e9e8e2;
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+.readerBody .bullFlow {
+  margin: 0 0 2em;
+  padding: clamp(16px, 2.3vw, 32px);
+}
+.readerNext {
+  background: #edece6;
+  display: grid;
+  grid-template-columns: 20% 1fr auto;
+  padding: 4vw;
+  align-items: center;
+  border-radius: 26px;
+  gap: 4vw;
+  transition: background 0.35s;
+}
+.readerNext h2 {
+  margin: 12px 0 0;
+}
+.readerNext > svg {
+  width: 4vw;
+  height: auto;
+}
+.readerNext .printCover,
+.readerNext > svg {
+  transition: transform 0.45s;
+}
+.readerNext:hover {
+  background: #ffe0c3;
+}
+.readerNext:hover .printCover {
+  transform: rotate(-7deg) scale(1.06);
+}
+.readerNext:hover > svg {
+  transform: rotate(-35deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrived {
+    animation: articleLift 0.65s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  }
+  @keyframes articleLift {
+    from {
+      opacity: 0.3;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (max-width: 800px) {
+  .articlePage article > header,
+  .readerGrid {
+    grid-template-columns: 100%;
+    gap: 28px;
+  }
+  .articlePage article > header {
+    padding-bottom: 38px;
+  }
+  .articlePage h1 {
+    font-size: clamp(36px, 8.6vw, 60px);
+    margin: 18px 0;
+  }
+  .articlePage header p {
+    font-size: 13px;
+  }
+  .readerArt {
+    width: min(75%, 320px);
+    margin: auto;
+  }
+  .articlePage .printCover,
+  .readerArt:before {
+    border-radius: 15px;
+  }
+  .readerGrid aside {
+    position: static;
+  }
+  .readerGrid aside nav {
+    gap: 9px;
+    font-size: 15px;
+  }
+  .readerGrid {
+    margin: 32px 0 60px;
+  }
+  .readerActions {
+    margin-top: 18px;
+  }
+  .readerNext {
+    grid-template-columns: 1fr auto;
+    padding: 24px;
+  }
+  .readerNext .printCover {
+    width: 110px;
+  }
+  .readerNext > div:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .readerNext > svg {
+    width: 32px;
+  }
+  .readerNext h2 {
+    font-size: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .articlePage *,
+  .bullFlow * {
+    transition: none !important;
+  }
+}

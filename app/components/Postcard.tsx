@@ -62,8 +62,33 @@ export default function Postcard() {
               line.
             </p>
             <div className="address">
-              <a href={"mailto:" + email}>
-                {email}
+              <a
+                href={"mailto:" + email}
+                aria-label={email}
+                data-copied={copy === "Email copied"}
+              >
+                <span className="mailWave" aria-hidden="true">
+                  {Array.from(email, (letter, i) => (
+                    <span key={i} style={{ animationDelay: i * 23 + "ms" }}>
+                      {letter}
+                    </span>
+                  ))}
+                  <svg
+                    viewBox="0 0 300 16"
+                    preserveAspectRatio="none"
+                    fill="none"
+                  >
+                    <motion.path
+                      d="M3 11 Q80 1 158 6 T297 5"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                      initial={reduced ? false : { pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      transition={{ duration: 0.8, ease: "easeOut" }}
+                    />
+                  </svg>
+                </span>
                 <ArrowUpRight />
               </a>
               <button onClick={copyAddress} aria-label="Copy email address">

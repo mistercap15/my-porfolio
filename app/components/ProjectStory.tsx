@@ -1,4 +1,5 @@
 "use client";
+import BullFlow from "./BullFlow";
 import { useMotionPreference } from "./useMotionPreference";
 import Link from "next/link";
 import {
@@ -188,6 +189,7 @@ export default function ProjectStory({
           </div>
         )}
       </article>
+      {p.name === "bull-desk" && <BullFlow project />}
       <dialog
         className="fullPreview"
         onClose={() => setZoom(false)}
