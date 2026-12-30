@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useReducer } from "react";
 import Link from "next/link";
 
 interface Project {
@@ -15,21 +15,26 @@ export default function AdminProjectList() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
 
-  async function loadProjects() {
-    const res = await fetch("/api/projects");
-    const data = await res.json();
-    setProjects(data);
-    setLoading(false);
-  }
+  const [revision, refresh] = useReducer((n: number) => n + 1, 0);
 
   useEffect(() => {
-    loadProjects();
-  }, []);
+    let active = true;
+    async function load() {
+      const res = await fetch("/api/projects");
+      const data = await res.json();
+      if (active) {
+        setProjects(data);
+        setLoading(false);
+      }
+    }
+    void load();
+    return () => { active = false; };
+  }, [revision]);
 
   async function handleDelete(id: string) {
     if (!confirm(`Delete project "${id}"? This cannot be undone.`)) return;
     await fetch(`/api/projects/${id}`, { method: "DELETE" });
-    loadProjects();
+    refresh();
   }
 
   return (

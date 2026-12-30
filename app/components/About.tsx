@@ -71,7 +71,7 @@ export default function About() {
               </h2>
               <div className="section-separator mt-4" />
               <p className="text-muted mt-6 text-sm leading-relaxed">
-                <span className="text-comment">/**</span>
+                <span className="text-comment">{"/**"}</span>
                 <br />
                 <span className="text-comment">
                   {" "}* A developer who loves building

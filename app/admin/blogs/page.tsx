@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useReducer } from "react";
 import Link from "next/link";
 
 interface BlogPost {
@@ -15,21 +15,26 @@ export default function AdminBlogList() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
 
-  async function loadPosts() {
-    const res = await fetch("/api/blogs");
-    const data = await res.json();
-    setPosts(data);
-    setLoading(false);
-  }
+  const [revision, refresh] = useReducer((n: number) => n + 1, 0);
 
   useEffect(() => {
-    loadPosts();
-  }, []);
+    let active = true;
+    async function load() {
+      const res = await fetch("/api/blogs");
+      const data = await res.json();
+      if (active) {
+        setPosts(data);
+        setLoading(false);
+      }
+    }
+    void load();
+    return () => { active = false; };
+  }, [revision]);
 
   async function handleDelete(slug: string) {
     if (!confirm(`Delete "${slug}"? This cannot be undone.`)) return;
     await fetch(`/api/blogs/${slug}`, { method: "DELETE" });
-    loadPosts();
+    refresh();
   }
 
   return (

@@ -1,35 +1,23 @@
-"use client";
-
-import ScrollProgress from "./components/ScrollProgress";
-import MatrixRain from "./components/MatrixRain";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Experience from "./components/Experience";
-import OpenSource from "./components/OpenSource";
-import Blog from "./components/Blog";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-
-export default function Home() {
+import { publicPosts, publicProjects } from "../lib/public-content";
+import Portfolio from "./components/Portfolio";
+import "./portfolio.css";
+export const dynamic = "force-dynamic";
+export default async function Home() {
+  const [projects, posts] = await Promise.all([
+    publicProjects(),
+    publicPosts(),
+  ]);
   return (
-    <>
-      <MatrixRain />
-      <ScrollProgress />
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <OpenSource />
-        <Blog />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <Portfolio
+      projects={projects}
+      posts={posts.map(({ slug, title, readTime, date, tags, excerpt }) => ({
+        slug,
+        title,
+        readTime,
+        date,
+        tags,
+        excerpt,
+      }))}
+    />
   );
 }

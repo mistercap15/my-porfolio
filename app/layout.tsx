@@ -1,5 +1,7 @@
+import "@fontsource-variable/inter";
 import type { Metadata } from "next";
 import "./globals.css";
+import { ThemeProvider } from "next-themes";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://khilan.dev"),
@@ -8,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Khilan Patel",
   },
   description:
-    "Passionate React.js developer building high-performance web and mobile applications. Specializing in React, Next.js, Vue.js, and React Native.",
+    "Khilan Patel is a software engineer in India building web and mobile apps with React, Next.js and React Native. Explore his work and engineering blog.",
   keywords: [
     "React",
     "Next.js",
@@ -18,23 +20,23 @@ export const metadata: Metadata = {
     "Software Engineer",
     "Frontend Developer",
     "Web Developer",
-    "Ireland",
+    "India",
   ],
   authors: [{ name: "Khilan Patel", url: "https://khilan.dev" }],
   openGraph: {
     type: "website",
-    locale: "en_IE",
+    locale: "en_IN",
     url: "https://khilan.dev",
     title: "Khilan Patel — Software Engineer",
     description:
-      "Passionate React.js developer building high-performance web and mobile applications. Specializing in React, Next.js, Vue.js, and React Native.",
+      "Khilan Patel is a software engineer in India building web and mobile apps with React, Next.js and React Native. Explore his work and engineering blog.",
     siteName: "Khilan Patel",
   },
   twitter: {
     card: "summary_large_image",
     title: "Khilan Patel — Software Engineer",
     description:
-      "Passionate React.js developer building high-performance web and mobile applications.",
+      "Software engineer based in India building React and React Native applications.",
   },
   robots: {
     index: true,
@@ -56,7 +58,7 @@ const personSchema = {
   url: "https://khilan.dev",
   jobTitle: "Software Engineer",
   description:
-    "Passionate React.js developer building high-performance web and mobile applications.",
+    "Software engineer based in India building React and React Native applications.",
   knowsAbout: ["React", "Next.js", "TypeScript", "Vue.js", "React Native"],
 };
 
@@ -66,24 +68,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html suppressHydrationWarning lang="en" className="scroll-smooth">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
       </head>
-      <body className="font-mono antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

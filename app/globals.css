@@ -1,164 +1,124 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #0a0a0f;
-  --color-foreground: #e0e0e8;
-  --color-green: #00ff41;
-  --color-green-dim: #00cc33;
-  --color-green-dark: #003300;
-  --color-green-glow: rgba(0, 255, 65, 0.15);
-  --color-blue: #61dafb;
-  --color-blue-dim: #4fa8c9;
-  --color-purple: #c678dd;
-  --color-yellow: #e5c07b;
-  --color-orange: #d19a66;
-  --color-red: #e06c75;
-  --color-cyan: #56b6c2;
-  --color-comment: #5c6370;
-  --color-muted: #636878;
-  --color-border: #1e1e2e;
-  --color-surface: #12121a;
-  --color-surface-hover: #1a1a25;
-  --color-panel: #14141e;
-  --color-line-number: #3a3a4a;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Space Grotesk", system-ui, sans-serif;
+  /* Light Mode */
+  --color-background: 0 0% 100%;
+  --color-foreground: 222.2 47.4% 11.2%;
+  --color-muted: 210 40% 96%;
+  --color-muted-foreground: 215.4 16.3% 46.9%;
+  --color-card: 0 0% 100%;
+  --color-card-foreground: 222.2 47.4% 11.2%;
+  --color-popover: 0 0% 100%;
+  --color-popover-foreground: 222.2 47.4% 11.2%;
+  --color-primary: 221.2 83.2% 53.3%; /* blue */
+  --color-primary-foreground: 210 40% 98%;
+  --color-secondary: 210 40% 96%;
+  --color-secondary-foreground: 222.2 47.4% 11.2%;
+  --color-accent: 210 40% 96%;
+  --color-accent-foreground: 222.2 47.4% 11.2%;
+  --color-destructive: 0 84.2% 60.2%;
+  --color-destructive-foreground: 210 40% 98%;
+  --color-border: 214.3 31.8% 91.4%;
+  --color-input: 214.3 31.8% 91.4%;
+  --color-ring: 221.2 83.2% 53.3%;
+
+  /* Dark Mode */
+  --color-background-dark: 222.2 47.4% 11.2%;
+  --color-foreground-dark: 210 40% 98%;
+  --color-muted-dark: 217.2 32.6% 17.5%;
+  --color-muted-foreground-dark: 215 20.2% 65.1%;
+  --color-card-dark: 222.2 47.4% 11.2%;
+  --color-card-foreground-dark: 210 40% 98%;
+  --color-primary-dark: 217.2 91.2% 59.8%;
+  --color-primary-foreground-dark: 222.2 47.4% 11.2%;
+  --color-secondary-dark: 217.2 32.6% 17.5%;
+  --color-secondary-foreground-dark: 210 40% 98%;
+  --color-accent-dark: 217.2 32.6% 17.5%;
+  --color-accent-foreground-dark: 210 40% 98%;
+  --color-destructive-dark: 0 62.8% 30.6%;
+  --color-destructive-foreground-dark: 210 40% 98%;
+  --color-border-dark: 217.2 32.6% 17.5%;
+  --color-input-dark: 217.2 32.6% 17.5%;
+  --color-ring-dark: 217.2 91.2% 59.8%;
+
+  /* Custom */
+  --color-green: 158 80% 45%; /* #10b981 */
+  --color-green-foreground: 210 40% 98%;
+  --color-gradient: 221.2 83.2% 53.3%;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius: 0.75rem;
 }
 
-:root {
-  --font-space-grotesk: "Space Grotesk", system-ui, sans-serif;
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 47.4% 11.2%;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 222.2 47.4% 11.2%;
+    --foreground: 210 40% 98%;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  background: var(--color-background);
+@layer utilities {
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Modern scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-mono);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-::selection {
-  background: var(--color-green);
-  color: var(--color-background);
-}
-
-/* Custom scrollbar — thin terminal style */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-surface);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 0;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-green-dim);
-}
-
-/* Blinking cursor */
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.cursor-blink {
-  animation: blink 1s step-end infinite;
-}
-
-/* Typing animation */
-@keyframes typing {
-  from { width: 0; }
-  to { width: 100%; }
-}
-
-
-/* Dot grid background */
-.dot-grid {
-  background-image: radial-gradient(circle, var(--color-border) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Glow effects */
-.glow-green {
-  box-shadow: 0 0 20px rgba(0, 255, 65, 0.1), 0 0 40px rgba(0, 255, 65, 0.05);
-}
-
-.glow-text-green {
-  text-shadow: 0 0 10px rgba(0, 255, 65, 0.5), 0 0 20px rgba(0, 255, 65, 0.2);
-}
-
-/* Code comment style */
-.code-comment {
-  color: var(--color-comment);
-  font-style: italic;
-}
-
-.code-comment::before {
-  content: "// ";
-}
-
-/* Terminal prompt */
-.terminal-prompt::before {
-  content: "$ ";
-  color: var(--color-green);
-}
-
-/* Link underline */
-.link-underline {
-  position: relative;
-  text-decoration: none;
-}
-
-.link-underline::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--color-green);
-  transition: width 0.3s ease;
-}
-
-.link-underline:hover::after {
-  width: 100%;
-}
-
-/* Section separator — code bracket style */
-.section-separator {
-  width: 60px;
-  height: 2px;
-  background: var(--color-green);
-  opacity: 0.6;
-}
-
-/* Line number gutter */
-.line-numbers {
-  counter-reset: line;
-}
-
-.line-numbers > * {
-  counter-increment: line;
-}
-
-.line-numbers > *::before {
-  content: counter(line);
-  display: inline-block;
-  width: 2em;
-  margin-right: 1em;
-  text-align: right;
-  color: var(--color-line-number);
-  font-size: 0.75rem;
+/* Custom heading */
+.font-heading {
+  font-family: var(--font-heading);
 }
