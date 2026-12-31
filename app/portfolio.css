@@ -1278,12 +1278,13 @@
 }
 @media (max-width: 800px) {
   .badgeArea {
-    margin-top: 78px;
+    --strap-drop: 85px;
+    margin-top: calc(var(--strap-drop) - 7px);
   }
   .badgeArea:after {
     content: "";
     position: absolute;
-    top: -90px;
+    top: calc(-5px - var(--strap-drop));
     left: 38%;
     width: 24%;
     height: 10px;
@@ -3358,7 +3359,17 @@ html:has(.fullPreview[open]) {
 }
 @media (max-width: 800px) {
   .lanyard:not([style]) {
-    clip-path: inset(calc(-85px + 12cqw) -10cqw 0);
+    clip-path: inset(calc(12cqw - var(--strap-drop)) -10cqw 0);
+  }
+}
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 800px) {
+  .badgeArea {
+    --strap-drop: 112px;
+  }
+}
+@media (orientation: portrait) and (min-width: 801px) and (max-width: 900px) {
+  .intro header nav {
+    left: 47%;
   }
 }
 .returnNav {

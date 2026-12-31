@@ -64,15 +64,31 @@ export function useLanyard(onFlip: () => void) {
       width = host.clientWidth;
       const jointOffset = width * 0.12;
       radius = card.offsetHeight / 2 + jointOffset;
-      length =
-        innerWidth <= 800
-          ? 85 - jointOffset
-          : host.getBoundingClientRect().top -
-            home.getBoundingClientRect().top -
-            jointOffset +
-            6;
-      length = Math.max(40, length);
-      ribbon.style.top = -jointOffset + "px";
+      const mount = parseFloat(
+        getComputedStyle(host).getPropertyValue("--strap-drop"),
+      );
+      const drop = Number.isFinite(mount)
+        ? mount
+        : host.getBoundingClientRect().top - home.getBoundingClientRect().top + 6;
+      length = Math.max(40, drop - jointOffset);
+      // WebKit can discard a filtered path drawn outside a 1px SVG on rotation.
+      // Keep the entire strap inside its viewport with the clip at (0, 0).
+      const halfWidth = Math.ceil(width * 1.3);
+      const above = Math.ceil(length) + 8;
+      const height = above + width;
+      ribbon.setAttribute("width", String(halfWidth * 2));
+      ribbon.setAttribute("height", String(height));
+      ribbon.setAttribute(
+        "viewBox",
+        `${-halfWidth} ${-above} ${halfWidth * 2} ${height}`,
+      );
+      // Leave room for the metal buckle on the shorter mounted strap.
+      ribbon.querySelector("textPath")?.setAttribute(
+        "startOffset",
+        Number.isFinite(mount) ? "83%" : "97%",
+      );
+      ribbon.style.marginLeft = -halfWidth + "px";
+      ribbon.style.top = -(above + jointOffset) + "px";
       card.style.transformOrigin = `50% -${jointOffset}px`;
       points = Array.from({ length: links + 2 }, (_, i) => {
         const y = i > links ? radius : (i / links - 1) * length;
