@@ -1,4 +1,5 @@
 "use client";
+import Ink from "./Ink";
 import { useMotionPreference } from "./useMotionPreference";
 import { useRef, useState } from "react";
 import {
@@ -25,13 +26,15 @@ export function Profile() {
       <div className="wrap bio">
         <div>
           <h2>
-            About me<i>.</i>
+            About <Ink stroke="wave">me</Ink>
+            <i>.</i>
           </h2>
           <IndiaClock />
         </div>
         <div className="bioCopy">
           <h3>
-            I’m Khilan. I build for the web and the phone in your pocket<i>.</i>
+            <span>I’m Khilan. I split my time between code and charts</span>
+            <i>.</i>
           </h3>
           <div className="storySwitch" role="group" aria-label="About Khilan">
             {["My story", "How I work"].map((label, i) => (
@@ -67,9 +70,10 @@ export function Profile() {
                     enterprise software at Infosys.
                   </p>
                   <p>
-                    My projects range from a mobile reader for the Bhagavad Gita
-                    to Bull Desk, where I bring Indian market data to desktop
-                    and mobile screens.
+                    I’ve also built a mobile reader for the Bhagavad Gita. The
+                    project I keep coming back to is Bull Desk. I get to be both
+                    the trader asking the questions and the developer building
+                    the tools to explore them.
                   </p>
                 </>
               ) : (
@@ -89,7 +93,7 @@ export function Profile() {
             </motion.div>
           </AnimatePresence>
           <div className="bioLinks">
-            <a href="https://github.com/khilanpatel">
+            <a href="https://github.com/mistercap15">
               GitHub <ArrowUpRight size={18} />
             </a>
             <a href="#blog">
@@ -100,7 +104,8 @@ export function Profile() {
       </div>
       <SkillDeck />
       <motion.div className="ticker" style={reduced ? {} : { x }}>
-        React ✳ Next.js ✳ TypeScript ✳ React Native ✳ Vue.js ✳ Node.js ✳ MongoDB
+        React ✳ NSE ✳ Next.js ✳ Sector rotation ✳ React Native ✳ Backtesting ✳
+        TypeScript
       </motion.div>
     </section>
   );

@@ -1,4 +1,5 @@
 "use client";
+import Ink from "./Ink";
 import { useMotionPreference } from "./useMotionPreference";
 import { useRef, useState, type FormEvent } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy, Send } from "lucide-react";
@@ -55,11 +56,12 @@ export default function Postcard() {
           <div className="invite">
             <h2>
               Let’s
-              <br /> talk<i>.</i>
+              <br /> <Ink stroke="double">talk</Ink>
+              <i>.</i>
             </h2>
             <p>
-              Have a project in mind or a question about my work? Drop me a
-              line.
+              Building a product, exploring market data, or curious about Bull
+              Desk? Drop me a line.
             </p>
             <div className="address">
               <a

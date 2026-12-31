@@ -9,8 +9,12 @@ export const projectNotes: Record<
     topic: "Market research",
     sections: [
       [
-        "Start with the market",
-        "A single stock chart gives very little context. Bull Desk lets you look at sector rotation first, then use the screener and rankings to narrow the field to individual NSE stocks.",
+        "It started with a calendar",
+        "I wanted to know whether the same stocks kept having strong months at the same time each year. I compared January with previous Januaries, then repeated that for each month. Those rankings became the first version of Bull Desk.",
+      ],
+      [
+        "From rankings to research",
+        "A ranking gave me a shortlist and a new question. Was the whole sector moving too? That led me to add sector rotation. I can also run a historical backtest to see how the ranking behaved using only the history available at each step.",
       ],
       [
         "Take the shortlist with you",

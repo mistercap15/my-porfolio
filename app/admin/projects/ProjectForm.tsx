@@ -51,7 +51,7 @@ export default function ProjectForm({ initialData, onSubmit, error }: Props) {
       title: "",
       description: "",
       tech: [],
-      github: "https://github.com/khilanpatel",
+      github: "https://github.com/mistercap15",
       live: "#",
       color: "text-blue",
       borderColor: "border-blue/30",

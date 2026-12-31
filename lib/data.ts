@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import getClient from "./mongodb";
 
 export interface BlogPost {
@@ -65,6 +66,7 @@ export async function writeBlogs(posts: BlogPost[]): Promise<void> {
   const col = client.db(DB).collection("blogs");
   await col.deleteMany({});
   if (posts.length > 0) await col.insertMany(posts as never[]);
+  refreshPublicPages("blog");
 }
 
 export async function readProjects(): Promise<Project[]> {
@@ -82,4 +84,12 @@ export async function writeProjects(projects: Project[]): Promise<void> {
   const col = client.db(DB).collection("projects");
   await col.deleteMany({});
   if (projects.length > 0) await col.insertMany(projects as never[]);
+  refreshPublicPages("work");
+}
+
+function refreshPublicPages(section: "work" | "blog") {
+  revalidatePath("/");
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/"+section+"/[slug]", "page");
+  revalidatePath("/share", "layout");
 }

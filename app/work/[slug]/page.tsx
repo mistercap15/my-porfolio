@@ -1,27 +1,33 @@
+import { StructuredData, pageMetadata } from "../../../lib/seo";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { publicProjects } from "../../../lib/public-content";
-import { workUrl } from "../../data/projectNotes";
+import { projectNotes, workUrl } from "../../data/projectNotes";
 
 import ProjectStory from "../../components/ProjectStory";
 import "../../portfolio.css";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+export function generateStaticParams() {
+  return [];
+}
 const getProjects = cache(publicProjects);
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const p = (await getProjects()).find((project) => project.name === slug);
-  if (!p) return { title: "Project not found" };
-  return {
-    title: p.title,
-    description: p.description,
-    alternates: { canonical: workUrl(p) },
-    openGraph: { title: p.title, description: p.description, url: workUrl(p) },
-    twitter: { title: p.title, description: p.description },
-  };
+  if (!p) notFound();
+  const topic =
+    p.name === "bull-desk"
+      ? "NSE research dashboard and mobile app"
+      : projectNotes[p.name]?.topic;
+  return pageMetadata(
+    workUrl(p),
+    topic ? p.title + " — " + topic : p.title,
+    p.description,
+  );
 }
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
@@ -32,7 +38,15 @@ export default async function ProjectPage({ params }: Props) {
     next = projects[(index + 1) % projects.length];
 
   return (
-    <main className="portfolio projectPage">
+    <main data-slug={slug} className="portfolio projectPage">
+      <StructuredData
+        entry={{
+          path: workUrl(p),
+          title: p.title,
+          description: p.description,
+          details: { "@type": "SoftwareApplication", keywords: p.tech },
+        }}
+      />
       <div className="wrap">
         <nav>
           <Link href={"/#work-" + p.id}>

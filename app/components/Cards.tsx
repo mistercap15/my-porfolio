@@ -1,4 +1,5 @@
 "use client";
+import Ink from "./Ink";
 import { useMotionPreference } from "./useMotionPreference";
 import { Cover } from "./Cover";
 import { motion } from "framer-motion";
@@ -14,7 +15,8 @@ export function BlogCards({ posts }: { posts: PostSummary[] }) {
   return (
     <section id="blog" className="wrap blockSection">
       <h2>
-        Blog<i>.</i>
+        <Ink stroke="curve">Blog</Ink>
+        <i>.</i>
       </h2>
       <div className="readingGrid">
         {posts.map((post) => (

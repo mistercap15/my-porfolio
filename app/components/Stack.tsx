@@ -140,7 +140,8 @@ export function SkillDeck() {
       <div className="stack wrap">
         <div className="deckMenu">
           <h2>
-            Tech stack<i>.</i>
+            Tech <em>stack</em>
+            <i>.</i>
           </h2>
           <p>Scroll or swipe to shuffle. Press a key to explore a project.</p>
           <div

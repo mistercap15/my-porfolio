@@ -20,7 +20,7 @@ export default function Footer() {
           {/* Right */}
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/khilanpatel"
+              href="https://github.com/mistercap15"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted hover:text-green transition-colors text-xs"
@@ -29,7 +29,7 @@ export default function Footer() {
             </a>
             <span className="text-border">|</span>
             <a
-              href="https://linkedin.com/in/khilanpatel"
+              href="https://www.linkedin.com/in/khilan-patel-4417b196/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted hover:text-green transition-colors text-xs"
@@ -38,12 +38,12 @@ export default function Footer() {
             </a>
             <span className="text-border">|</span>
             <a
-              href="https://twitter.com/khilanpatel"
+              href="https://x.com/kachra_seth_404"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted hover:text-green transition-colors text-xs"
             >
-              twitter
+              X
             </a>
           </div>
         </div>

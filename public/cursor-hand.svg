@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="32" viewBox="0 0 30 32">
+  <defs>
+    <path id="hand" d="M10 17V5a2.3 2.3 0 0 1 4.6 0v6a2.2 2.2 0 0 1 4.4 1 2.2 2.2 0 0 1 4.3 1.5c2-1 4 .4 4 2.6 0 6-2.4 8-3.3 10.6H11C9 22 3 19 3 16a2.5 2.5 0 0 1 4-2Z"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hand" stroke="#fff9e9" stroke-width="5"/>
+    <use href="#hand" fill="#fff9e9" stroke="#171715" stroke-width="2"/>
+    <path d="M14.6 11v3M19 12v2.6m4.3-1.1v2" stroke="#171715" stroke-width="1.7"/>
+    <rect x="10" y="24" width="15" height="6" rx="2" fill="#ff5b24" stroke="#171715" stroke-width="2"/>
+    <circle cx="21.5" cy="27" r="1" fill="#171715"/>
+  </g>
+</svg>

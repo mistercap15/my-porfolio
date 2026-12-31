@@ -30,5 +30,5 @@ export function useScrollSteps(count: number) {
   function step(delta: number) {
     choose((index + delta + count) % count);
   }
-  return { index, ref, choose, step, reduced };
+  return { index, ref, choose, step, reduced, scrollYProgress };
 }

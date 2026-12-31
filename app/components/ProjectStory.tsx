@@ -1,4 +1,5 @@
 "use client";
+import Seasonality from "./Seasonality";
 import BullFlow from "./BullFlow";
 import { useMotionPreference } from "./useMotionPreference";
 import Link from "next/link";
@@ -71,7 +72,7 @@ function NextProject({ project }: { project: Project }) {
         </div>
         <motion.div className="upNext" style={reduced ? {} : { y, rotate }}>
           <div className="showcase">
-            <Preview project={project} />
+            <Preview placement="next" project={project} />
           </div>
         </motion.div>
       </Link>
@@ -167,7 +168,7 @@ export default function ProjectStory({
             style={reduced ? {} : { rotate, scale }}
           >
             <div className="showcase">
-              <Preview project={p} />
+              <Preview placement="detail" project={p} />
             </div>
             <button
               type="button"
@@ -189,7 +190,18 @@ export default function ProjectStory({
           </div>
         )}
       </article>
-      {p.name === "bull-desk" && <BullFlow project />}
+      {p.name === "bull-desk" && (
+        <>
+          <section
+            className="caseTerminal"
+            id="terminal"
+            aria-label="Bull Desk research demo"
+          >
+            <Seasonality />
+          </section>
+          <BullFlow project />
+        </>
+      )}
       <dialog
         className="fullPreview"
         onClose={() => setZoom(false)}
@@ -219,7 +231,7 @@ export default function ProjectStory({
         </div>
         <div className="zoomWindow" data-zoom={zoom} tabIndex={zoom ? 0 : -1}>
           <div className="showcase">
-            <Preview project={p} />
+            <Preview placement="zoom" project={p} />
           </div>
         </div>
       </dialog>

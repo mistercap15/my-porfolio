@@ -1,4 +1,5 @@
 "use client";
+import Ink from "./Ink";
 import { useMotionPreference } from "./useMotionPreference";
 import {
   motion,
@@ -8,24 +9,19 @@ import {
   useMotionValueEvent,
   useTransform,
 } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Layers, List } from "lucide-react";
 import Link from "next/link";
 import { platformFor, workUrl } from "../data/projectNotes";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "../../lib/data";
+import Trading from "./Trading";
 import Career from "./Career";
 import { Profile } from "./Profile";
 import Postcard from "./Postcard";
 import { BlogCards, type PostSummary } from "./Cards";
 import Preview from "./Preview";
-import Hero from "./Hero";
+import Hero, { ReturnNav } from "./Hero";
 
-const reveal = {
-  initial: { opacity: 0, y: 45 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.7 },
-};
 const papers = [
   "#e1dcff",
   "#ffe1bc",
@@ -78,7 +74,7 @@ function Work({
           aria-label={"Explore " + p.title}
         >
           <motion.div style={stacked ? { scale: zoom } : {}}>
-            <Preview project={p} />
+            <Preview placement="stack" project={p} />
           </motion.div>
         </Link>
         <div className="details">
@@ -196,6 +192,33 @@ function WorkDeck({ projects }: { projects: Project[] }) {
   );
 }
 
+function WorkIndex({ projects }: { projects: Project[] }) {
+  const reduced = useMotionPreference();
+  return (
+    <div className="workIndex">
+      {projects.map((project, i) => (
+        <motion.div
+          key={project.id}
+          initial={reduced ? false : { opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: i * 0.035 }}
+          viewport={{ once: true }}
+        >
+          <Link href={workUrl(project)}>
+            <small>{String(i + 1).padStart(2, "0")}</small>
+            <h3>{project.title}</h3>
+            <span className="indexArt" aria-hidden>
+              <Preview placement="index" project={project} />
+            </span>
+            <small>{platformFor(project)}</small>
+            <ArrowUpRight />
+          </Link>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
 export default function Portfolio({
   projects,
   posts,
@@ -204,6 +227,7 @@ export default function Portfolio({
   posts: PostSummary[];
 }) {
   const { scrollYProgress } = useScroll();
+  const [list, setList] = useState(false);
   const [filter, setFilter] = useState("All");
   const visible = projects.filter(
     (p) =>
@@ -218,33 +242,63 @@ export default function Portfolio({
           style={{ scaleX: scrollYProgress }}
         />
         <Hero />
+        <ReturnNav />
         <section id="projects" className="wrap blockSection">
           <div className="workHeading">
-            <motion.h2 {...reveal}>
-              Selected work<i>.</i>
-            </motion.h2>
-            <div
-              className="workFilters"
-              role="group"
-              aria-label="Filter projects"
-            >
-              {["All", "Web", "Mobile"].map((option) => (
+            <h2>
+              Selected <Ink stroke="double">work</Ink>
+              <i>.</i>
+            </h2>
+            <div className="workOptions">
+              <div
+                className="workFilters"
+                role="group"
+                aria-label="Filter projects"
+              >
+                {["All", "Web", "Mobile"].map((option) => (
+                  <button
+                    key={option}
+                    aria-pressed={filter === option}
+                    onClick={() => setFilter(option)}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+              <div
+                className="viewOptions"
+                role="group"
+                aria-label="Project layout"
+              >
                 <button
-                  key={option}
-                  aria-pressed={filter === option}
-                  onClick={() => setFilter(option)}
+                  aria-label="Stack view"
+                  aria-pressed={!list}
+                  onClick={() => setList(false)}
                 >
-                  {option}
+                  <Layers size={19} />
                 </button>
-              ))}
+                <button
+                  aria-label="List view"
+                  aria-pressed={list}
+                  onClick={() => setList(true)}
+                >
+                  <List size={20} />
+                </button>
+              </div>
             </div>
           </div>
           <span role="status" className="sr-only">
             {visible.length} projects
           </span>
           {!visible.length && <p>No projects in this category yet.</p>}
-          {!!visible.length && <WorkDeck key={filter} projects={visible} />}
+          {!!visible.length &&
+            (list ? (
+              <WorkIndex key={filter} projects={visible} />
+            ) : (
+              <WorkDeck key={filter} projects={visible} />
+            ))}
         </section>
+        <Trading />
         <Profile />
         <Career />
         <BlogCards posts={posts} />

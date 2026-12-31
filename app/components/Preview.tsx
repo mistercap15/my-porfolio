@@ -1,4 +1,3 @@
-import { useId } from "react";
 import {
   ClipboardCheck,
   BookOpen,
@@ -14,8 +13,7 @@ import {
 } from "lucide-react";
 import type { Project } from "../../lib/data";
 
-function BullDesk() {
-  const id = useId();
+function BullDesk({ id }: { id: string }) {
   const curve =
     "M0 146 L8 141 16 147 28 122 39 127 48 110 56 115 63 103 79 120 92 113 101 127 117 104 122 108 137 75 146 82 163 55 176 71 184 62 197 91 207 88 218 104 230 78 240 83 251 57 258 64 268 36 280 44 292 31 301 51 316 43 331 69 345 57 351 66 368 49 381 54 398 21 410 33 427 14 438 25 454 7";
   return (
@@ -276,11 +274,17 @@ function Desktop({ project }: { project: Project }) {
     </div>
   );
 }
-export default function Preview({ project: p }: { project: Project }) {
+export default function Preview({
+  project: p,
+  placement,
+}: {
+  project: Project;
+  placement: "stack" | "index" | "next" | "detail" | "zoom";
+}) {
   return (
     <div className={"preview " + p.name} aria-hidden="true">
       {p.name === "bull-desk" ? (
-        <BullDesk />
+        <BullDesk id={"bull-chart-" + placement} />
       ) : p.name === "zu-chat" ? (
         <Chat />
       ) : p.name === "bhagavad-gita-app" ? (

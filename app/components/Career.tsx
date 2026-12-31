@@ -4,6 +4,7 @@ import { Graduation } from "./Graduation";
 import { useScrollSteps } from "./useScrollSteps";
 import { motion } from "framer-motion";
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   GraduationCap,
@@ -21,8 +22,16 @@ const themes = [
 
 export default function Career() {
   const [visible, setVisible] = useState(false);
-  const { index, ref, choose, step, reduced } = useScrollSteps(commits.length);
+  const { index, ref, choose, step, reduced, scrollYProgress } = useScrollSteps(
+    commits.length,
+  );
   const job = commits[index];
+  const next = commits[index + 1];
+  const cue = !next
+    ? "Scroll to blog"
+    : next.branch === "origin/education"
+      ? "Scroll to education"
+      : "Scroll for next role";
   const { Demo } = themes[index];
   return (
     <section
@@ -42,6 +51,32 @@ export default function Career() {
             <h2>
               Experience<i>.</i>
             </h2>
+            {!reduced && (
+              <div className="roleGuide">
+                <button
+                  type="button"
+                  onClick={() =>
+                    next
+                      ? step(1)
+                      : document
+                          .getElementById("blog")
+                          ?.scrollIntoView({ behavior: "smooth" })
+                  }
+                >
+                  <span>
+                    <ArrowDown size={17} aria-hidden />
+                  </span>
+                  {cue}
+                </button>
+                <div className="roleMeter" aria-hidden>
+                  <motion.div style={{ scaleX: scrollYProgress }} />
+                </div>
+                <small aria-live="polite">
+                  {String(index + 1).padStart(2, "0")} /{" "}
+                  {String(commits.length).padStart(2, "0")}
+                </small>
+              </div>
+            )}
             <div className="recordButtons">
               <button aria-label="Previous role" onClick={() => step(-1)}>
                 <ArrowLeft />

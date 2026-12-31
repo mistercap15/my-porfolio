@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useState } from "react";
+
 import { RotateCw } from "lucide-react";
 import Stickers from "./Stickers";
 import { useLanyard } from "./useLanyard";
@@ -50,13 +50,48 @@ export function Avatar() {
   );
 }
 
-export default function Badge() {
-  const [flipped, setFlipped] = useState(false);
-  const flip = useCallback(() => setFlipped((value) => !value), []);
+export default function Badge({
+  flipped,
+  flip,
+}: {
+  flipped: boolean;
+  flip: () => void;
+}) {
   const area = useLanyard(flip);
   return (
     <div className="badgeArea" ref={area}>
-      <Stickers />
+      <svg
+        className="passOrbit"
+        viewBox="0 0 660 580"
+        aria-hidden="true"
+        fill="none"
+      >
+        <g stroke="currentColor" strokeDasharray="5 7" strokeWidth="1.4">
+          <ellipse
+            cx="330"
+            cy="290"
+            rx="315"
+            ry="200"
+            transform="rotate(-29 330 290)"
+          />
+          <ellipse
+            cx="330"
+            cy="290"
+            rx="308"
+            ry="195"
+            transform="rotate(39 330 290)"
+          />
+        </g>
+        <path
+          fill="#ff521c"
+          d="M510 40Q513 68 539 70Q513 72 510 101Q507 72 481 70Q507 68 510 40"
+        />
+        <path
+          fill="#171715"
+          d="M87 334Q90 354 108 357Q89 359 87 380Q84 359 66 357Q84 354 87 334"
+        />
+      </svg>
+      <Stickers trader={flipped} />
       <svg className="lanyard" aria-hidden="true" width="1" height="1">
         <defs>
           <path data-strap="" id="strap" d="M0 -300L0 0" />
@@ -83,11 +118,7 @@ export default function Badge() {
         <button
           type="button"
           className="passControl"
-          aria-label={
-            flipped
-              ? "Show front of Khilan Patel’s badge"
-              : "Flip Khilan Patel’s badge"
-          }
+          aria-label={flipped ? "Show developer pass" : "Show trader pass"}
           aria-pressed={flipped}
           onClick={(e) => {
             // Pointer releases are handled by the lanyard. Keep keyboard and assistive clicks.
@@ -115,16 +146,59 @@ export default function Badge() {
               <b>
                 KP<span>.</span>
               </b>
-              <span>ON THE FLIP SIDE</span>
+              <span>TRADER PASS</span>
             </div>
-            <div className="passCode">
-              <span>&lt;/&gt;</span>Web &amp; Mobile
-            </div>
-            <div className="passInfo">
-              React · Next.js
-              <br />
-              React Native · TypeScript
-            </div>
+            <svg
+              className="passMarket"
+              viewBox="0 0 260 163"
+              fill="none"
+              aria-hidden="true"
+            >
+              {[30, 65, 100, 135].map((y) => (
+                <path
+                  key={y}
+                  d={`M0 ${y}h260`}
+                  stroke="#fff3"
+                  strokeDasharray="4 5"
+                />
+              ))}
+              {[113, 94, 109, 81, 61, 82, 104, 87, 70, 48, 63, 34, 48].map(
+                (y, i) => (
+                  <g key={i} transform={`translate(${16 + i * 19} ${y})`}>
+                    <g
+                      className="tickerCandle"
+                      style={{
+                        animationDelay: i * 0.09 + "s",
+                        color: [2, 5, 6, 10, 12].includes(i)
+                          ? "#ff8a5b"
+                          : "#9df1b4",
+                      }}
+                    >
+                      <path
+                        d="M0 -23V24"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      />
+                      <rect
+                        x="-5"
+                        y="-14"
+                        width="10"
+                        height="28"
+                        fill="currentColor"
+                        rx="1"
+                      />
+                    </g>
+                  </g>
+                ),
+              )}
+              <path
+                d="M10 146C65 91 95 157 148 104S212 110 250 57"
+                stroke="#ffde95"
+                strokeWidth="3"
+              />
+            </svg>
+            <div className="passName">Khilan Patel</div>
+            <div className="passTitle">Trader · Bull Desk</div>
             <div className="passEnd">
               <span>Flip back</span>
               <RotateCw />
@@ -133,7 +207,7 @@ export default function Badge() {
         </div>
       </div>
       <button type="button" className="dragHint" onClick={flip}>
-        {flipped ? "Flip back" : "Flip me"}
+        {flipped ? "Dev side" : "Flip me"}
         <svg
           viewBox="0 0 82 50"
           fill="none"

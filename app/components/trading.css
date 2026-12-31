@@ -1,0 +1,620 @@
+#projects.blockSection {
+  padding-bottom: 2vw;
+}
+#trading {
+  background: #deeddf;
+  color: #142e25;
+  padding: clamp(70px, 8vw, 155px) 0 calc(clamp(70px, 8vw, 155px) + 5vw);
+  margin-bottom: -5vw;
+  border-radius: clamp(28px, 5vw, 90px) clamp(28px, 5vw, 90px) 0 0;
+}
+#about {
+  position: relative;
+}
+.tradeLayout {
+  display: grid;
+  grid-template-columns: 0.87fr 1.23fr;
+  align-items: center;
+  gap: 6vw;
+}
+.tradeIntro .label {
+  color: #175944;
+}
+.tradeIntro .label svg {
+  color: inherit;
+}
+.tradeIntro #tradeHeading {
+  font-size: min(6.95vw, 130px);
+  line-height: 0.98;
+  margin: 2.4vw 0 3vw;
+}
+.tradeIntro h2 em {
+  color: #14644d;
+}
+.tradeIntro p {
+  font-size: clamp(17px, 1.4vw, 25px);
+  line-height: 1.5;
+  max-width: 36ch;
+  letter-spacing: -0.024em;
+  margin-bottom: 1em;
+}
+.tradeLinks,
+.journalTop,
+.journalDates,
+.noteControls {
+  display: flex;
+  align-items: center;
+}
+.tradeLinks {
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 2.7vw;
+  font-size: 15px;
+}
+.portfolio .tradeLinks a:first-child {
+  background: #142e25;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 99px;
+}
+.portfolio .tradeLinks a:first-child:hover {
+  background: #14644d;
+}
+.tradeLinks a + a {
+  border-bottom: 1px solid;
+}
+.journalPanel {
+  background: #fffaf0;
+  border: 1.5px solid #1f342b;
+  box-shadow: 6px 7px #19372b;
+  border-radius: clamp(20px, 2.2vw, 42px);
+  overflow: hidden;
+  min-width: 0;
+}
+.journalTop {
+  justify-content: space-between;
+  padding: 1.5vw 2vw;
+  font-size: clamp(16px, 1.45vw, 26px);
+  letter-spacing: -0.045em;
+  font-weight: 650;
+}
+.journalTop i {
+  padding: 0 0.2em;
+}
+.portfolio .journalTop small {
+  color: #526359;
+  font-size: clamp(10px, 0.8vw, 15px);
+}
+.buildChart {
+  position: relative;
+  background-color: #f9f7e9;
+  background-image:
+    linear-gradient(#2b694018 1px, transparent 1px),
+    linear-gradient(90deg, #2b694018 1px, transparent 1px);
+  background-size: 8.333% 20%;
+  border-block: 1px solid #25362b45;
+}
+.buildChart svg {
+  display: block;
+  width: 100%;
+}
+.portfolio .buildChart button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: 48px;
+  width: 48px;
+  justify-content: center;
+}
+.buildChart button span {
+  background: #fffaf0;
+  display: grid;
+  place-items: center;
+  color: #142e25;
+  font: 600 13px monospace;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid #142e25;
+  box-shadow: 1px 2px #142e25;
+  transition:
+    scale 0.3s,
+    background 0.3s;
+}
+.buildChart button:hover span {
+  scale: 1.12;
+}
+.buildChart button[aria-pressed="true"] span {
+  background: #ffb37e;
+  scale: 1.16;
+}
+.journalDates {
+  background: #f9f7e9;
+  border-bottom: 1px solid #25362b45;
+}
+.portfolio .journalDates button {
+  width: 33.333%;
+  padding: 14px 0;
+  justify-content: center;
+  font: 600 clamp(12px, 1vw, 18px) monospace;
+  letter-spacing: -0.03em;
+}
+.journalDates button[aria-pressed="true"] {
+  background: #16392e;
+  color: #f3f8e7;
+}
+.journalDates button[aria-pressed="false"]:hover {
+  background: #deeddf;
+}
+.journalEntry {
+  grid-area: 1/1;
+}
+.journalEntry[aria-hidden="true"] {
+  pointer-events: none;
+  user-select: none;
+}
+.journalNote {
+  display: grid;
+  position: relative;
+  padding: 2vw;
+}
+.portfolio .journalNote h3 {
+  font-size: clamp(25px, 2.1vw, 42px);
+  letter-spacing: -0.05em;
+  max-width: calc(100% - 96px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.journalNote p {
+  margin-top: 18px;
+  font-size: clamp(16px, 1.18vw, 22px);
+  letter-spacing: -0.015em;
+  line-height: 1.55;
+  color: #394d42;
+}
+.noteControls {
+  position: absolute;
+  right: 2vw;
+  top: 1.85vw;
+  gap: 7px;
+  z-index: 1;
+}
+.portfolio .noteControls button {
+  border: 1px solid #28463750;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+}
+.noteControls button:hover {
+  background: #ffd5b3;
+}
+.portfolio .noteControls button svg {
+  width: 18px;
+  transform: none;
+}
+@media (min-width: 801px) and (max-width: 1150px) {
+  .intro nav {
+    gap: 1.7vw;
+    padding: 13px 2.3vw;
+    font-size: 13px;
+    left: 47%;
+  }
+  .tradeLayout {
+    gap: 4vw;
+  }
+}
+@media (max-width: 800px) {
+  .tradeLayout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .tradeIntro #tradeHeading {
+    font-size: clamp(55px, 14vw, 88px);
+    margin: 22px 0 30px;
+  }
+  .tradeIntro p {
+    max-width: 54ch;
+  }
+  .tradeLinks {
+    margin-top: 26px;
+    font-size: 14px;
+  }
+  .journalTop {
+    padding: 18px;
+    gap: 6px;
+  }
+  .portfolio .journalTop small {
+    letter-spacing: 0;
+    font-size: 10px;
+    text-align: right;
+  }
+  .journalNote {
+    padding: 20px;
+  }
+  .noteControls {
+    right: 14px;
+    top: 17px;
+  }
+  .portfolio .journalNote h3 {
+    font-size: 23px;
+    max-width: calc(100% - 78px);
+  }
+  .portfolio .noteControls button {
+    width: 33px;
+    height: 33px;
+  }
+  .buildChart button span {
+    width: 25px;
+    height: 25px;
+    font-size: 11px;
+  }
+  .returnNav nav {
+    gap: 2.5vw;
+    font-size: clamp(10px, 3vw, 14px);
+  }
+}
+@media (max-width: 400px) {
+  .journalTop span {
+    font-size: 14px;
+  }
+  .tradeLinks {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .portfolio .tradeLinks a:first-child {
+    padding: 12px 14px;
+  }
+  .intro .label {
+    letter-spacing: 0.05em;
+  }
+}
+.intro:before {
+  background: #ffefce;
+  transition: background 0.6s;
+}
+.intro[data-trader="true"]:before {
+  background: #d6f0dc;
+}
+.intro[data-trader="true"] .lastName {
+  color: #10634e;
+}
+.intro[data-trader="true"] .pill {
+  background: #145640;
+  color: #fff;
+  border-color: #142e25;
+  box-shadow: 3px 3px #142e25;
+}
+.intro .lastName,
+.intro .pill {
+  transition:
+    color 0.5s,
+    background 0.5s;
+}
+.persona {
+  pointer-events: auto;
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  border-radius: 100px;
+  background: #fff8;
+  border: 1px solid #1c181433;
+  padding: 4px;
+}
+.portfolio .persona button {
+  position: relative;
+  padding: 9px 18px;
+  border-radius: 60px;
+  font-size: 14px;
+  color: #33312b;
+}
+.persona button b {
+  font-weight: 560;
+}
+.persona button[aria-pressed="true"] b {
+  color: white;
+}
+.persona button span {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 60px;
+  background: #231f1b;
+}
+.persona button + button span {
+  background: #145640;
+}
+.personaCopy {
+  display: grid;
+  min-height: 3em;
+}
+.passFace.passBack {
+  background: #143e36;
+  color: #f6f4de;
+  border-color: #24554b;
+}
+.passBack .passHeader b span {
+  color: #ffb370;
+}
+.passBack .passEnd {
+  border-color: #fff7;
+}
+.passBack .passTitle {
+  color: #bfe7d2;
+  margin: 0;
+}
+.passMarket {
+  width: 100%;
+  background: #092d28;
+  border-radius: 3cqw;
+}
+.intro[data-trader="true"] .stickerFace {
+  padding: 7%;
+  background: white;
+  border-radius: 28%;
+  clip-path: none;
+}
+.intro[data-trader="true"] .stickerFace > svg {
+  padding: 12%;
+  color: #143e36;
+  background: #90e1b6;
+  border-radius: 24%;
+}
+.intro[data-trader="true"] :is(.decal-react, .decal-ts) .stickerFace > svg {
+  background: #ffb178;
+  color: #2b261d;
+}
+.intro[data-trader="true"] .decal-github .stickerFace > svg {
+  background: #ffe299;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tickerCandle {
+    animation: candleShift 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes candleShift {
+    from {
+      transform: translateY(-5px);
+    }
+    to {
+      transform: translateY(8px);
+    }
+  }
+}
+@media (max-width: 800px) {
+  .portfolio .persona button {
+    padding: 7px 15px;
+    font-size: 13px;
+  }
+  .introFoot .socials {
+    gap: 9px;
+  }
+}
+@media (max-width: 365px) {
+  .intro .introFoot {
+    font-size: 11px;
+  }
+}
+#trading .sectorLab {
+  display: grid;
+  grid-template-columns: 0.87fr 1.23fr;
+  align-items: center;
+  gap: 6vw;
+  border-top: 1px solid #132f2540;
+  margin-top: 6vw;
+  padding-top: 6vw;
+}
+.portfolio .sectorPrompt h3 {
+  text-wrap: balance;
+  font-size: clamp(34px, 3.7vw, 71px);
+  margin: 1.6vw 0;
+}
+.sectorPrompt h3 em {
+  font-family: "Fraunces Variable", Georgia, serif;
+  color: #135e49;
+}
+.sectorPrompt p {
+  font-size: clamp(16px, 1.34vw, 23px);
+  max-width: 38ch;
+  letter-spacing: -0.02em;
+}
+.sampleChoices,
+.breadthTop,
+.breadthResult,
+.sampleBars {
+  display: flex;
+  align-items: center;
+}
+.sampleChoices {
+  gap: 6px;
+  margin-top: 24px;
+}
+.sampleChoices button,
+.breadthTop button {
+  border-radius: 44px;
+  border: 1px solid #143e3655;
+  padding: 10px 17px;
+  font-size: 14px;
+}
+.sampleChoices button:hover {
+  background: #ffffff85;
+}
+.sampleChoices button[aria-pressed="true"] {
+  background: #143e36;
+  color: white;
+}
+.breadthView {
+  background: #132e28;
+  color: #fffaf0;
+  padding: clamp(18px, 2.3vw, 46px);
+  border-radius: 26px;
+  min-width: 0;
+  container-type: inline-size;
+}
+.breadthTop {
+  justify-content: space-between;
+  gap: 12px;
+}
+.portfolio .breadthView small {
+  font-size: clamp(11px, 2.2cqw, 16px);
+  color: #c5d6ce;
+}
+.breadthTop button {
+  border-color: #ffffff57;
+  padding: 8px 12px;
+}
+.breadthTop button:hover {
+  background: #ffffff22;
+}
+.portfolio .breadthTop button svg {
+  transform: none;
+}
+.sectorOutput {
+  height: clamp(165px, 38cqw, 340px);
+  margin: 22px 0;
+}
+.sectorOutput pre {
+  height: 100%;
+  overflow: auto;
+  line-height: 1.6;
+  font-size: clamp(10px, 2.7cqw, 23px);
+  letter-spacing: 0;
+}
+.sectorOutput b {
+  color: #ffb68e;
+}
+.sectorOutput code i {
+  color: #9de7b8;
+}
+.sampleBars {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: space-around;
+  background: linear-gradient(#ffffff12 1px, transparent 1px) 0 0/100% 17%;
+}
+.sampleBars:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  top: 68%;
+  border-top: 1px dashed #ffffff70;
+}
+.sampleTrack {
+  height: 100%;
+  position: relative;
+  width: 6%;
+}
+.sampleBar {
+  position: absolute;
+  width: 100%;
+  border-radius: 4px;
+}
+.sampleBar span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% -3px;
+  font: 500 clamp(10px, 2.6cqw, 23px) monospace;
+  letter-spacing: -0.04em;
+}
+.sampleBar span[data-down="true"] {
+  bottom: auto;
+  top: 100%;
+  translate: -50% 3px;
+}
+.breadthResult {
+  border-top: 1px solid #fff4;
+  padding-top: 22px;
+  gap: 5cqw;
+  min-height: 120px;
+}
+.breadthResult b {
+  flex-shrink: 0;
+  font-size: clamp(34px, 8cqw, 70px);
+  letter-spacing: -0.06em;
+  line-height: 1.15;
+  min-width: 2.3em;
+}
+.breadthResult small {
+  display: block;
+  white-space: nowrap;
+}
+.breadthResult p {
+  font-size: clamp(15px, 2.9cqw, 22px);
+  letter-spacing: -0.012em;
+}
+@media (max-width: 800px) {
+  #trading .sectorLab {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 52px;
+    padding-top: 52px;
+  }
+  .portfolio .sectorPrompt h3 {
+    text-wrap: balance;
+    margin: 18px 0;
+  }
+  .sampleChoices button {
+    padding: 10px 15px;
+  }
+  .breadthResult {
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+    min-height: 180px;
+  }
+  .breadthResult b {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+.labSwitch {
+  display: flex;
+  gap: 18px;
+}
+.labSwitch button {
+  font-size: 15px;
+  padding: 9px 0;
+  color: #495d51;
+  border-bottom: 2px solid transparent;
+}
+.labSwitch button[aria-pressed="true"] {
+  color: #143e36;
+  border-color: currentColor;
+  font-weight: 650;
+}
+.monthTable {
+  border-collapse: separate;
+  table-layout: fixed;
+  border-spacing: 0.65cqw;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font: 500 clamp(10px, 2.6cqw, 21px) monospace;
+}
+.monthTable th {
+  color: #d5e6de;
+  font-weight: 500;
+}
+.monthTable td {
+  background: #603f35;
+  color: #ffd6be;
+  border-radius: 0.9cqw;
+}
+.monthTable td[data-up="true"] {
+  color: #cbffe0;
+  background: #245742;
+}
+.monthTable td:last-child {
+  color: #fffaf0;
+  background: transparent;
+  letter-spacing: -0.06em;
+}
+.monthTable th:last-child {
+  width: 17%;
+}
+.monthTable tr:first-child td:last-child {
+  background: #ffbe87;
+  color: #172b20;
+}

@@ -1,0 +1,156 @@
+.actionHint {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  color: #171612;
+  background: #ffce76;
+  border: 1.5px solid currentColor;
+  border-radius: 22px;
+  padding: 8px 14px;
+  font:
+    600 13px/1.2 "Inter Variable",
+    sans-serif;
+  box-shadow: 2px 3px #171612;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-shared="art"] {
+    view-transition-name: project-art;
+  }
+  [data-shared="title"] {
+    view-transition-name: project-name;
+  }
+  [data-journey] .caseLead h1 span span {
+    transform: none !important;
+  }
+  ::view-transition-group(project-art),
+  ::view-transition-group(project-name) {
+    animation-duration: 0.72s;
+    animation-timing-function: cubic-bezier(0.22, 0.78, 0.19, 1);
+  }
+  ::view-transition-group(project-art) {
+    z-index: 2;
+    overflow: clip;
+    border-radius: 24px;
+  }
+  ::view-transition-group(project-name) {
+    z-index: 3;
+  }
+  [data-journey]::view-transition-old(root) {
+    animation: depart 0.64s both;
+  }
+  [data-journey]::view-transition-new(root) {
+    animation: unfold 0.72s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  }
+  [data-journey="back"]::view-transition-new(root) {
+    animation-name: foldBack;
+  }
+  @keyframes depart {
+    to {
+      filter: brightness(0.75) saturate(0.6);
+      scale: 0.975;
+    }
+  }
+  @keyframes unfold {
+    from {
+      clip-path: ellipse(90% 0 at 50% 100%);
+    }
+    to {
+      clip-path: ellipse(100% 130% at 50% 100%);
+    }
+  }
+  @keyframes foldBack {
+    from {
+      clip-path: ellipse(90% 0 at 50% 0);
+    }
+    to {
+      clip-path: ellipse(100% 130% at 50% 0);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .portfolio :is(#trading, #about, #contact) {
+      animation: paperRise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 48%;
+    }
+    @keyframes paperRise {
+      from {
+        clip-path: inset(0 3.6% 0 round 15vw 15vw 0 0);
+        filter: saturate(0.52);
+      }
+      to {
+        clip-path: inset(0 round 0);
+        filter: saturate(1);
+      }
+    }
+  }
+}
+[data-journey] .caseIntro figure {
+  opacity: 1 !important;
+  transform: none !important;
+}
+@media (min-width: 800px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #blog h2 {
+      position: relative;
+      view-timeline-name: --journal-title;
+    }
+    #blog h2::after {
+      content: "</>" / "";
+      font:
+        700 11vw/0.8 ui-monospace,
+        monospace;
+      letter-spacing: -0.14em;
+      position: absolute;
+      top: 0;
+      right: 4vw;
+      color: transparent;
+      -webkit-text-stroke: 1.5px #19181438;
+      pointer-events: none;
+      animation: marginNote linear both;
+      animation-timeline: --journal-title;
+      animation-range: cover 0% cover 95%;
+    }
+    @keyframes marginNote {
+      from {
+        translate: 2vw 24%;
+        rotate: 9deg;
+      }
+      to {
+        translate: -6vw -20%;
+        rotate: -7deg;
+      }
+    }
+    .portfolio #trading {
+      background-image:
+        radial-gradient(ellipse at 90% 20%, #a1e1c1aa, transparent 55%),
+        radial-gradient(ellipse at 10% 85%, #fff1bf88, transparent 48%);
+      background-size: 100% 150%;
+      animation-name: paperRise, marketTint;
+      animation-fill-mode: backwards, both;
+      animation-range:
+        entry 0% entry 48%,
+        cover 0% cover 100%;
+      animation-timeline: view(), view();
+    }
+    @keyframes marketTint {
+      to {
+        background-position: 50% 100%;
+      }
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(.portfolio, .articlePage) {
+    cursor: url("/cursor-arrow.svg") 3 3, auto;
+  }
+
+  :is(.portfolio, .articlePage)
+    :is(a[href], button:enabled, [role="button"]):not(
+      .passControl, .sticker, .openPreview, .keyboard, .codeDemo
+    ) {
+    cursor: url("/cursor-hand.svg") 12 3, pointer;
+  }
+}

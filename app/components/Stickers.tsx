@@ -10,6 +10,13 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { useRef, type PointerEvent } from "react";
+import {
+  ChartCandlestick,
+  IndianRupee,
+  ChartPie,
+  BellRing,
+  ChartNoAxesCombined,
+} from "lucide-react";
 import { FaNodeJs } from "react-icons/fa";
 import { SiApple, SiGithub, SiReact, SiTypescript } from "react-icons/si";
 
@@ -148,7 +155,14 @@ function Sticker({
   );
 }
 
-export default function Stickers() {
+const marketIcons = [
+  ChartCandlestick,
+  ChartPie,
+  IndianRupee,
+  BellRing,
+  ChartNoAxesCombined,
+];
+export default function Stickers({ trader }: { trader: boolean }) {
   const layer = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: layer,
@@ -158,8 +172,8 @@ export default function Stickers() {
     <div className="stickers" ref={layer} aria-hidden="true">
       {stickers.map((item, index) => (
         <Sticker
-          key={item.name}
-          item={item}
+          key={item.name + trader}
+          item={trader ? { ...item, Icon: marketIcons[index] } : item}
           index={index}
           progress={scrollYProgress}
         />

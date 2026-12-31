@@ -1,0 +1,194 @@
+.inkWord {
+  display: inline-block;
+  position: relative;
+}
+.inkWord svg {
+  position: absolute;
+  top: 94%;
+  left: 0;
+  width: 100%;
+  height: 0.19em;
+  color: var(--accent);
+  overflow: visible;
+  pointer-events: none;
+}
+:is(#tradeHeading, #blog h2) .inkWord svg {
+  top: 105%;
+}
+#tradeHeading .inkWord svg {
+  color: #14644d;
+}
+.invite .inkWord svg {
+  top: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Track the section, so the orbit never alters the badge's hit area. */
+    .intro {
+      view-timeline: --home-y;
+    }
+    .passOrbit {
+      animation: orbitOut linear both;
+      animation-timeline: --home-y;
+      animation-range: exit 0% exit 80%;
+    }
+    @keyframes orbitOut {
+      from {
+        transform: translateY(-50%) rotate(0deg);
+      }
+      to {
+        transform: translateY(-50%) rotate(48deg) scale(1.18);
+        opacity: 0;
+      }
+    }
+
+    /* Use the same entry point for the controls and the heading. */
+    .workHeading {
+      view-timeline: --work-title;
+    }
+    .workHeading h2,
+    .workHeading .workOptions {
+      animation: workEnter linear both;
+      animation-timeline: --work-title;
+      animation-range: entry 0% cover 26%;
+    }
+    .workHeading .workOptions {
+      --from: 3vw;
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes workEnter {
+      from {
+        translate: var(--from, -4vw) 22px;
+        opacity: 0.3;
+      }
+      to {
+        translate: 0 0;
+        opacity: 1;
+      }
+    }
+
+    .workSlot .details,
+    .tradeIntro,
+    .sectorPrompt,
+    .readingGrid a,
+    .postHead {
+      view-timeline: --content-y;
+    }
+    .workSlot .details > :is(h3, p, .tags, .caseLink),
+    .tradeIntro > p,
+    .tradeLinks,
+    .sectorPrompt > p,
+    .sampleChoices,
+    .articleCopy,
+    .articleMeta {
+      animation: settleUp linear both;
+      animation-timeline: --content-y;
+      animation-range: entry 0% cover 24%;
+    }
+    .workSlot .details p,
+    .tradeIntro p + p,
+    .articleMeta {
+      --lift: 32px;
+    }
+    .workSlot .details .tags,
+    .tradeLinks,
+    .sampleChoices {
+      --lift: 44px;
+    }
+    .workSlot .details .caseLink {
+      --lift: 56px;
+    }
+    @keyframes settleUp {
+      from {
+        translate: 0 var(--lift, 18px);
+        opacity: 0.45;
+      }
+      to {
+        translate: 0 0;
+        opacity: 1;
+      }
+    }
+    .workSlot:focus-within .details > *,
+    .readingGrid a:focus-visible > * {
+      animation: none;
+    }
+    .readingGrid .printCover,
+    .workIndex .indexArt {
+      animation: printArrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+    .readingGrid a:nth-child(even) .printCover,
+    .workIndex > div:nth-child(even) .indexArt {
+      --tilt: 9deg;
+    }
+    @keyframes printArrive {
+      from {
+        rotate: var(--tilt, -9deg);
+        scale: 0.82;
+      }
+      to {
+        rotate: 0deg;
+        scale: 1;
+      }
+    }
+    .readingGrid .openPost {
+      animation: turnArrow linear both;
+      animation-timeline: --content-y;
+      animation-range: entry 0% cover 32%;
+    }
+    @keyframes turnArrow {
+      from {
+        rotate: -75deg;
+        scale: 0.72;
+      }
+      to {
+        rotate: 0deg;
+        scale: 1;
+      }
+    }
+    .stamp {
+      animation: stickStamp linear both;
+      animation-timeline: --content-y;
+      animation-range: entry 0% cover 29%;
+    }
+    @keyframes stickStamp {
+      from {
+        translate: 12% -45%;
+        scale: 1.32;
+        rotate: 14deg;
+        opacity: 0.1;
+      }
+      76% {
+        translate: 0 0;
+        scale: 0.94;
+        rotate: -2deg;
+        opacity: 1;
+      }
+      to {
+        translate: 0 0;
+        scale: 1;
+        rotate: 0deg;
+      }
+    }
+    .postmark {
+      animation: postmarkPress linear both;
+      animation-timeline: --content-y;
+      animation-range: cover 26% cover 38%;
+    }
+    @keyframes postmarkPress {
+      from {
+        opacity: 0;
+        scale: 1.55;
+      }
+      75% {
+        opacity: 0.74;
+        scale: 0.95;
+      }
+      to {
+        opacity: 0.58;
+        scale: 1;
+      }
+    }
+  }
+}
